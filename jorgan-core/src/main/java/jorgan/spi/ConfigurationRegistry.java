@@ -37,11 +37,11 @@ public class ConfigurationRegistry {
 			home.mkdirs();
 		}
 
-		String name = String.format("jorgan-%s-%s.properties",
-				NativeUtils.getRuntimeArchitecture(),
-				new Version().getCompatible());
+		PreferencesLocator locator = new PreferencesLocator(home,
+				String.valueOf(NativeUtils.getRuntimeArchitecture()));
 
-		preferences = new PropertiesStore(new File(home, name));
+		preferences = new PropertiesStore(locator.locate(new Version()
+				.getCompatible()));
 	}
 
 	public static void init() {

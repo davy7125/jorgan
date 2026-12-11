@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# The postrm script of older packages deletes /home/*/.jorgan, even on upgrades:
+# put the configurations aside, they are restored in postinst
+if [ "$1" = "upgrade" ];
+then
+  for home in /home/*;
+  do
+    if [ -d "$home/.jorgan" ];
+    then
+      mv -T "$home/.jorgan" "$home/.jorgan.upgrade"
+    fi
+  done
+fi
+
+exit 0

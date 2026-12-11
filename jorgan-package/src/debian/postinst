@@ -1,5 +1,14 @@
 #!/bin/bash
 
+# restore the configurations put aside in preinst
+for home in /home/*;
+do
+  if [ -d "$home/.jorgan.upgrade" ];
+  then
+    mv -T "$home/.jorgan.upgrade" "$home/.jorgan"
+  fi
+done
+
 # automatically load snd-virmidi
 if ! grep -q snd-virmidi /etc/modules;
   then
